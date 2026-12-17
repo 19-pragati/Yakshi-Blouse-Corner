@@ -1,0 +1,24 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VITE_SUPABASE_URL: https://kucgldgvoswqmelkyouk.supabase.co
+      VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_7LF0JWbhB3COHvkUjpXg0A_yJV956FT
+      VITE_SITE_URL: https://yakshis-blouse-corner.pages.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx tsc -b
+      - run: npx vitest run
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+        env: { CI: '1' }

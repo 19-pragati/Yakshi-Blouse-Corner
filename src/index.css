@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "@fontsource-variable/cormorant-garamond";
+@import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/noto-sans-devanagari";
+
+/* ---------- Brand tokens ---------- */
+@theme {
+  --font-display: "Cormorant Garamond Variable", "Noto Sans Devanagari Variable", Georgia, serif;
+  --font-sans: "Inter Variable", "Noto Sans Devanagari Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-wine-50: #fbf3f3;
+  --color-wine-100: #f3e3e3;
+  --color-wine-200: #e4c2c4;
+  --color-wine-600: #8b3b45;
+  --color-wine-700: #722f37;   /* brand deep wine */
+  --color-wine-800: #5c242b;
+  --color-wine-900: #3f171c;
+
+  --color-ivory: #fff8ee;      /* brand warm ivory */
+  --color-sand: #f6ead8;
+  --color-sand-deep: #ecdcc3;
+
+  --color-gold: #c5a059;       /* decorative only (lines, ornaments) */
+  --color-gold-ink: #7a5a1f;   /* gold for text — 5.9:1 on ivory */
+  --color-blush: #e8c4bc;
+  --color-blush-soft: #f4e1dc;
+
+  --color-ink: #292524;        /* charcoal body text — 14.6:1 on ivory */
+  --color-ink-muted: #57534e;  /* secondary text — 7.1:1 on ivory */
+  --color-line: #e7dccb;
+
+  --color-success: #2f6b3a;
+  --color-warning: #8a5a00;
+  --color-danger: #a12a2a;
+
+  --radius-card: 0.25rem;
+  --shadow-soft: 0 1px 2px rgb(41 37 36 / 0.04), 0 8px 24px -12px rgb(63 23 28 / 0.18);
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  @keyframes shimmer {
+    0% { background-position: -400px 0; }
+    100% { background-position: 400px 0; }
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+  html[data-text-size="large"] { font-size: 112.5%; }
+  html[data-text-size="xlarge"] { font-size: 125%; }
+
+  body { min-height: 100dvh; }
+  h1, h2, h3, .font-display { font-family: var(--font-display); letter-spacing: -0.01em; }
+  :lang(hi) h1, :lang(hi) h2, :lang(hi) h3 { font-family: "Noto Sans Devanagari Variable", var(--font-display); letter-spacing: 0; }
+
+  ::selection { background: var(--color-blush); color: var(--color-wine-900); }
+
+  /* Visible, consistent keyboard focus (WCAG 2.4.7 / 2.4.11) */
+  :focus-visible {
+    outline: 2.5px solid var(--color-wine-700);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  .on-dark :focus-visible { outline-color: var(--color-ivory); }
+
+  button, [role="button"], a, input, select, textarea { touch-action: manipulation; }
+}
+
+/* ---------- High-contrast mode ---------- */
+html[data-contrast="high"] {
+  --color-ivory: #ffffff;
+  --color-sand: #ffffff;
+  --color-sand-deep: #f2f2f2;
+  --color-ink: #000000;
+  --color-ink-muted: #1f1f1f;
+  --color-line: #000000;
+  --color-gold-ink: #4a3200;
+  --color-wine-700: #5a0f1a;
+}
+html[data-contrast="high"] img { filter: contrast(1.05); }
+html[data-contrast="high"] .decor { display: none !important; }
+
+/* ---------- Reduced motion (system setting OR site toggle) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+html[data-motion="reduced"] { scroll-behavior: auto; }
+html[data-motion="reduced"] *, html[data-motion="reduced"] *::before, html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important;
+}
+
+/* ---------- Utilities ---------- */
+@layer components {
+  .container-page { width: 100%; max-width: 88rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+  .eyebrow { font-family: var(--font-sans); font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; color: var(--color-gold-ink); }
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-sand) 0px, var(--color-blush-soft) 160px, var(--color-sand) 320px);
+    background-size: 800px 100%;
+    animation: var(--animate-shimmer);
+    border-radius: var(--radius-card);
+  }
+  .gold-rule { height: 1px; background: linear-gradient(90deg, transparent, var(--color-gold), transparent); }
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px; background-repeat: no-repeat; background-position: 0 100%;
+    transition: background-size 0.4s var(--ease-silk);
+  }
+  .link-underline:hover, .link-underline:focus-visible { background-size: 100% 1px; }
+  .prose-boutique { line-height: 1.75; color: var(--color-ink); }
+  .prose-boutique h2 { font-size: 1.75rem; margin: 2rem 0 0.75rem; color: var(--color-wine-800); }
+  .prose-boutique h3 { font-size: 1.35rem; margin: 1.5rem 0 0.5rem; }
+  .prose-boutique p, .prose-boutique ul, .prose-boutique ol { margin: 0 0 1rem; }
+  .prose-boutique ul { list-style: disc; padding-left: 1.25rem; }
+  .prose-boutique ol { list-style: decimal; padding-left: 1.25rem; }
+  .prose-boutique a { color: var(--color-wine-700); text-decoration: underline; text-underline-offset: 3px; }
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+.sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes slideInLeft { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes slideInUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes pulseRing { 0% { transform: scale(1); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.rise-in { animation: riseIn .8s var(--ease-silk) both; }

@@ -1,0 +1,2 @@
+{ "name": "Yakshi's Blouse Corner", "short_name": "Yakshi's", "start_url": "/", "display": "standalone",
+  "background_color": "#FFF8EE", "theme_color": "#722F37", "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }] }
