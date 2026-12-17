@@ -18,7 +18,7 @@ export function useMeta({ title, description, image, path, noindex, jsonLd }: {
     document.title = full
     setMeta('property', 'og:title', full)
     if (description) { setMeta('name', 'description', description); setMeta('property', 'og:description', description) }
-    if (image) setMeta('property', 'og:image', image)
+    setMeta('property', 'og:image', image ?? `${SITE || window.location.origin}/og-image.jpg`)
     setMeta('name', 'robots', noindex ? 'noindex, nofollow' : 'index, follow')
     const url = SITE + (path ?? window.location.pathname)
     setMeta('property', 'og:url', url)

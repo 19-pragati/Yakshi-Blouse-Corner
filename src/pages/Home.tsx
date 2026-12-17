@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button'
 import { MotifPattern, Ornament, SectionHeading } from '@/components/ui/misc'
 import { ProductGrid } from '@/components/shop/ProductCard'
 import { HeroArt } from '@/components/shop/HeroArt'
+import { Emblem } from '@/components/layout/Logo'
 import type { Banner } from '@/lib/types'
 
 const OCCASIONS = [
@@ -231,12 +232,9 @@ function Story() {
   if (!title || !body) return null
   return (
     <section className="container-page grid items-center gap-12 py-24 md:grid-cols-2" aria-labelledby="story-h">
-      <div className="relative mx-auto aspect-square w-full max-w-md">
-        <div className="decor absolute inset-0 rotate-45 border border-gold/50" aria-hidden />
-        <div className="decor absolute inset-8 rotate-45 border border-gold/30" aria-hidden />
-        <div className="absolute inset-0 flex items-center justify-center text-center">
-          <p className="font-display text-6xl italic text-wine-700">Yakshi&rsquo;s</p>
-        </div>
+      <div className="relative mx-auto w-full max-w-sm md:max-w-md">
+        <div className="decor absolute inset-6 rounded-full bg-blush-soft/70 blur-2xl" aria-hidden />
+        <Emblem variant="large" alt="Yakshi’s Blouse Corner emblem: a woman in an embroidered blouse holding a needle and thread, framed by a leafy vine, marigolds, paisleys and a measuring tape" className="relative w-full" />
       </div>
       <div>
         <p className="eyebrow">Our story</p>

@@ -8,6 +8,7 @@ import { usePrefs } from '@/lib/preferences'
 import { useSpeech } from '@/hooks/useSpeech'
 import { describeParsed, parseSearch } from '@/lib/searchParse'
 import { track } from '@/lib/analytics'
+import { useSettings } from '@/lib/queries'
 import { cn } from '@/lib/format'
 
 const RECENT_KEY = 'ybc.recentSearches'
@@ -21,6 +22,7 @@ export function saveRecent(q: string) {
 export function SearchOverlay({ open, onOpenChange, startWithVoice }: { open: boolean; onOpenChange: (v: boolean) => void; startWithVoice?: boolean }) {
   const { t, lang } = usePrefs()
   const navigate = useNavigate()
+  const settings = useSettings()
   const inputRef = useRef<HTMLInputElement>(null)
   const [q, setQ] = useState('')
   const [debounced, setDebounced] = useState('')
@@ -96,9 +98,9 @@ export function SearchOverlay({ open, onOpenChange, startWithVoice }: { open: bo
               ) : (
                 <span>Voice search isn’t supported in this browser — typing works everywhere.</span>
               )}
-              <a href="/photo-search" onClick={(e) => { e.preventDefault(); onOpenChange(false); navigate('/photo-search') }} className="inline-flex items-center gap-1.5 font-medium text-wine-700 underline-offset-4 hover:underline">
+              {settings.data?.['features.photo_search'] === true && <a href="/photo-search" onClick={(e) => { e.preventDefault(); onOpenChange(false); navigate('/photo-search') }} className="inline-flex items-center gap-1.5 font-medium text-wine-700 underline-offset-4 hover:underline">
                 <Camera className="size-4" aria-hidden /> Search with a photo
-              </a>
+              </a>}
             </div>
 
             <div aria-live="polite" className="min-h-6">

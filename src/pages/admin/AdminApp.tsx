@@ -6,7 +6,7 @@ import { useAuth } from '@/lib/auth'
 import { useMeta } from '@/hooks/useMeta'
 import { cn } from '@/lib/format'
 import type { StaffRole } from '@/lib/types'
-import { Logo } from '@/components/layout/Logo'
+import { Emblem, Logo } from '@/components/layout/Logo'
 import { PageLoader } from '@/components/layout/PageLoader'
 import { Sheet } from '@/components/ui/sheet'
 import { AuthForm } from '@/pages/Account'
@@ -59,7 +59,7 @@ export default function AdminApp() {
   if (loading) return <PageLoader />
   if (!user) return (
     <div className="flex min-h-dvh flex-col items-center justify-center bg-sand px-4 py-12">
-      <Logo className="mb-8" />
+      <Link to="/" aria-label="Yakshi’s Blouse Corner — back to the shop"><Emblem variant="large" className="mb-6 w-44 md:w-52" /></Link>
       <div className="w-full max-w-md border border-line bg-ivory p-8">
         <h1 className="mb-6 text-center text-3xl text-wine-900">Boutique admin</h1>
         <AuthForm next={location.pathname} staff />
