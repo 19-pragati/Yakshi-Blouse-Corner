@@ -27,6 +27,9 @@ const Contact = lazy(() => import('@/pages/Content').then((m) => ({ default: m.C
 const CollectionsIndex = lazy(() => import('@/pages/Content').then((m) => ({ default: m.CollectionsIndex })))
 const NotFound = lazy(() => import('@/pages/Content').then((m) => ({ default: m.NotFound })))
 const AdminApp = lazy(() => import('@/pages/admin/AdminApp'))
+const PhotoSearch = lazy(() => import('@/pages/PhotoSearch'))
+const Visit = lazy(() => import('@/pages/Visit'))
+const TryOn = lazy(() => import('@/pages/TryOn'))
 
 function CollectionRedirect() {
   const { slug } = useParams()
@@ -54,6 +57,9 @@ const router = createBrowserRouter([
       { path: '/page/:slug', element: <CmsPage /> },
       { path: '/faq', element: <Faq /> },
       { path: '/contact', element: <Contact /> },
+      { path: '/photo-search', element: <PhotoSearch /> },
+      { path: '/visit', element: <Visit /> },
+      { path: '/try-on', element: <TryOn /> },
       { path: '*', element: <NotFound /> },
     ],
   },

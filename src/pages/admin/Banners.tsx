@@ -21,7 +21,7 @@ export default function Banners() {
     <>
       <AdminHeader title="Homepage banners" description="The large pictures at the top of your homepage. Until you add one, the homepage shows an illustrated welcome. Wide photos (landscape) work best."
         actions={<Button onClick={() => setEditing({ placement: 'hero', is_active: true, sort_order: 0 })}><Plus className="size-4" aria-hidden />Add banner</Button>} />
-      {q.isLoading ? <Skeleton className="h-48" /> : !q.data?.length ? <p className="border border-dashed border-line bg-ivory p-10 text-center text-ink-muted">No banners yet.</p> : (
+      {q.isLoading ? <Skeleton className="h-48" /> : !q.data?.length ? <p className="border border-dashed border-line bg-ivory p-10 text-center text-ink-muted">No banners yet — the homepage is showing three temporary stock photos (Bridal, Designer backs, Festive). Add your own banners and they replace those slides automatically.</p> : (
         <ul className="grid gap-4 md:grid-cols-2">{q.data.map((b) => {
           const now = Date.now()
           const scheduled = b.starts_at && new Date(b.starts_at).getTime() > now

@@ -16,7 +16,7 @@ const CATALOGUE_BASE = `${url}/storage/v1/object/public/catalogue/`
 /** Public URL for a catalogue image path, optionally resized by the browser via width hint. */
 export function catalogueUrl(path?: string | null): string | undefined {
   if (!path) return undefined
-  if (/^https?:\/\//.test(path)) return path
+  if (/^https?:\/\//.test(path) || path.startsWith('/')) return path // absolute URL or a file shipped with the site
   return CATALOGUE_BASE + path.split('/').map(encodeURIComponent).join('/')
 }
 

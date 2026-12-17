@@ -31,7 +31,7 @@ export const TextField = forwardRef<HTMLInputElement, InputProps>(({ label, hint
   return (
     <FieldShell label={label} hint={hint} error={error} required={required} id={fid} className={shellClassName} optionalLabel={optionalLabel}>
       <input ref={ref} id={fid} required={required} aria-invalid={error ? true : undefined}
-        aria-describedby={error ? `${fid}-error` : hint ? `${fid}-hint` : undefined} className={cn(control, 'h-12', className)} {...props} />
+        aria-describedby={error ? `${fid}-error` : hint ? `${fid}-hint` : undefined} className={cn(control, "h-12 min-w-0", className)} {...props} />
     </FieldShell>
   )
 })

@@ -4,7 +4,7 @@ import type { Banner, Category, Collection, Product, Testimonial } from './types
 
 export const PRODUCT_CARD_SELECT =
   'id, slug, name, name_hi, price_paise, compare_at_paise, is_made_to_order, is_bestseller, colour_family, fabric, occasions, rating_avg, rating_count, published_at, tryon_enabled, ' +
-  'product_images(id, storage_path, thumb_path, alt_text, view, sort_order, is_cover), product_variants(id, size, colour_name, colour_hex, stock_available, is_active, price_override_paise)'
+  'product_images(id, storage_path, thumb_path, alt_text, view, sort_order, is_cover, dominant_hex), product_variants(id, size, colour_name, colour_hex, stock_available, is_active, price_override_paise)'
 
 export type StoreSettings = Record<string, unknown> & {
   'store.name'?: string; 'store.tagline'?: string; 'store.whatsapp'?: string | null; 'store.phone'?: string | null

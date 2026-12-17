@@ -31,6 +31,15 @@ Storefront: home, shop/filters/search (text + voice), product page, cart drawer 
 Admin: dashboard, products list + editor (phone photos, WebP compression, sizes/stock, publish/draft/archive, duplicate), orders (views, CSV export, status + tracking, UPI verification), stock (reasoned adjustments + history), categories & collections, homepage banners (scheduled), policy pages (simple-text editor + preview; 7 templates seeded as unpublished drafts), settings (contact, hours, legal, payments, delivery zones, homepage text), staff access.
 Infra: CI workflow (.github/workflows/ci.yml), Cloudflare `_headers` (CSP etc.), robots.txt, manifest.
 
+## Frontend refinement (18 Dec 2026)
+- Editorial hero carousel (3 slides, pausable) using temporary Pexels photos; owner banners replace them automatically.
+- Two-tier header: visible search bar with voice + photo search, language switch, labelled icons with tooltips, accessible mega menu (Shop) and Collections dropdown; mobile bottom navigation (Home, Search, Wishlist, Bag, Account).
+- Homepage: trust strip, photographic category bento, New arrivals rail, Trending, Bridal feature, Bestsellers rail, “Shop your way” (photo search, voice, try-on soon, visit), shop by colour, custom stitching, story with Instagram/WhatsApp, genuine testimonials only.
+- Product cards: hover front→back, Quick add sizes, Quick view dialog, touch “+” button, data-based New/Bestseller/discount badges (max two).
+- New pages: Search by photo (colour matching in the browser, photo never uploaded), Visit Boutique & Try (request sent via WhatsApp), Virtual Try-On (honest “coming soon”).
+- Admin: Shop settings → Homepage → “Homepage pictures” lets the owner replace all 16 homepage photo spots.
+- `features.photo_search` turned on.
+
 ## Known gaps in built parts
 - Photo cropping in the admin (rotate works; crop not yet).
 - Unpublished owner-uploaded images that are removed before saving stay in Storage (small orphan files).
@@ -39,7 +48,7 @@ Infra: CI workflow (.github/workflows/ci.yml), Cloudflare `_headers` (CSP etc.),
 - Order emails/notifications: none yet (WhatsApp buttons in admin instead).
 
 ## Not started
-Custom stitching, appointments, photo search (CLIP), virtual try-on, returns/exchanges workflow, reviews, coupons admin UI, expenses, analytics dashboards, support tickets, Cloudflare deployment, CI.
+Custom stitching request workflow, appointment booking calendar, CLIP-based photo search (current version matches colour only), virtual try-on, returns/exchanges workflow, reviews, coupons admin UI, expenses, analytics dashboards, support tickets, Cloudflare deployment, CI.
 
 ## Owner must review before launch
 - Hindi UI strings (src/i18n/dictionary.ts) — machine-quality, need a native-speaker check.

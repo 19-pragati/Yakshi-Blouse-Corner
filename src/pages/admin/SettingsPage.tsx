@@ -10,6 +10,7 @@ import { Checkbox, TextAreaField, TextField } from '@/components/ui/field'
 import { Badge, Skeleton } from '@/components/ui/misc'
 import { Sheet } from '@/components/ui/sheet'
 import { AdminHeader, Panel } from './AdminApp'
+import { HomepagePictures } from './HomepagePictures'
 
 type Hours = { day: string; open: string; close: string; closed?: boolean }[]
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
@@ -105,7 +106,8 @@ export default function SettingsPage() {
 
       {tab === 'Delivery' && <ShippingRules />}
 
-      {tab === 'Homepage' && (
+      {tab === 'Homepage' && (<div className="flex flex-col gap-6">
+        <HomepagePictures />
         <Panel title="Homepage text" className="max-w-2xl">
           <div className="flex flex-col gap-4">
             <TextField label="Announcement bar" optionalLabel value={str('store.announcement')} onChange={(e) => set('store.announcement', e.target.value)} maxLength={120} hint="The thin strip at the very top. Leave empty to hide it." />
@@ -115,7 +117,7 @@ export default function SettingsPage() {
             <Button onClick={() => save(['store.announcement', 'store.tagline', 'home.story_title', 'home.story_body'])} loading={busy} className="self-start">Save homepage text</Button>
           </div>
         </Panel>
-      )}
+      </div>)}
     </>
   )
 }

@@ -26,14 +26,14 @@ export function Layout() {
     <div className="flex min-h-dvh flex-col">
       <a href="#main" className="sr-only-focusable fixed left-4 top-4 z-[60] bg-wine-700 px-4 py-3 text-ivory">{t('skip')}</a>
       <Header />
-      <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">
-        <Suspense fallback={<PageLoader />}><Outlet /></Suspense>
+      <main id="main" tabIndex={-1} className="flex-1 pb-[4.5rem] focus:outline-none md:pb-0">
+        <Suspense fallback={<PageLoader />}><div key={pathname} className="page-enter"><Outlet /></div></Suspense>
       </main>
       <Footer />
       <CartDrawer />
       {wa && !pathname.startsWith('/checkout') && (
         <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="Chat with us on WhatsApp (opens WhatsApp)"
-          className={`fixed right-5 z-30 ${pathname.startsWith('/product/') ? 'bottom-24' : 'bottom-5'} flex size-14 items-center justify-center rounded-full bg-[#1f7a4d] text-white shadow-lg transition-transform hover:scale-105 md:bottom-8 md:right-8 print:hidden`}>
+          className={`fixed bottom-8 right-8 z-30 hidden size-14 items-center justify-center rounded-full bg-[#1f7a4d] text-white shadow-lg transition-transform hover:scale-105 md:flex print:hidden`}>
           <MessageCircle className="size-6" aria-hidden />
         </a>
       )}

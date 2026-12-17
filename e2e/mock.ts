@@ -30,7 +30,7 @@ function blouseSvg(hex: string, back: boolean) {
 const settings = [
   ['store.name', "Yakshi's Blouse Corner"], ['store.tagline', 'Designer blouses, crafted to be remembered'], ['store.whatsapp', '9800000000'],
   ['store.announcement', 'Home delivery across India · Cash on Delivery available'], ['payments.cod_enabled', true], ['payments.upi_enabled', true],
-  ['payments.upi_id', 'test@upi'], ['checkout.max_qty_per_item', 5], ['features.custom_stitching', false], ['features.appointments', false],
+  ['payments.upi_id', 'test@upi'], ['checkout.max_qty_per_item', 5], ['features.custom_stitching', false], ['features.appointments', false], ['features.photo_search', true],
   ['home.story_title', 'A blouse that completes the saree'], ['home.story_body', 'Test story text.'],
 ].map(([key, value]) => ({ key, value }))
 

@@ -36,7 +36,7 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
   const alt = (img: ProductImage, i: number) => img.alt_text || `${name} — ${VIEW_LABEL[img.view] || `photo ${i + 1}`} view`
 
   return (
-    <div className="flex flex-col-reverse gap-4 self-start lg:flex-row lg:items-start" aria-roledescription="image gallery" aria-label={`${name} photos`}>
+    <div className="flex w-full min-w-0 flex-col-reverse gap-4 self-start lg:flex-row lg:items-start" aria-roledescription="image gallery" aria-label={`${name} photos`}>
       {images.length > 1 && (
         <ul className="no-scrollbar flex gap-3 overflow-x-auto lg:max-h-[80vh] lg:w-20 lg:flex-col lg:overflow-y-auto">
           {images.map((img, i) => (
@@ -50,7 +50,7 @@ export function Gallery({ images, name }: { images: ProductImage[]; name: string
           ))}
         </ul>
       )}
-      <div className="relative flex-1">
+      <div className="relative min-w-0 flex-1">
         <div ref={track} className="no-scrollbar flex aspect-[3/4] snap-x snap-mandatory overflow-x-auto bg-sand" tabIndex={0} aria-label="Swipe or use the arrow buttons to see more photos"
           onKeyDown={(e) => { if (e.key === 'ArrowRight') { e.preventDefault(); go(index + 1) } if (e.key === 'ArrowLeft') { e.preventDefault(); go(index - 1) } }}>
           {images.map((img, i) => (

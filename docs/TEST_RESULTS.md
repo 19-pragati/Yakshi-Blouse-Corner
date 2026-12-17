@@ -1,4 +1,12 @@
-# Test results — 17 Dec 2026
+# Test results — updated 18 Dec 2026
+
+## Frontend refinement run (18 Dec)
+- Vitest: **11/11** (search parsing, safe page text, colour matching)
+- Playwright + axe (Chrome; desktop 1440 px and Pixel 7): **38 passed**, 10 skipped (desktop-only checks on mobile)
+  - axe WCAG 2.2 AA: no serious/critical issues on home, shop, product, track, account, contact, admin login, photo search, visit, try-on. Found and fixed during this run: search-bar label mismatch, unlabeled file inputs, a non-focusable scrolling strip.
+  - No horizontal overflow on home, shop, product, photo search and visit at 320, 375, 390, 768, 1024, 1440 and 1920 px (found and fixed overflow on product and visit pages at 320 px).
+  - Quick view (size required, then adds), mega menu by keyboard (Enter opens, Escape closes), photo search ranking by colour, pausable hero slideshow, temporary-photo labels.
+
 
 ## Database security & checkout (live Supabase project, all data rolled back)
 `supabase/tests/security_checks.sql` — **17/17 passed**

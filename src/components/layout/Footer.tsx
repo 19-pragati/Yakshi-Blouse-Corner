@@ -54,6 +54,7 @@ export function Footer() {
             <li><Link className="link-underline" to="/shop?occasion=festive">{t('festive')}</Link></li>
             <li><Link className="link-underline" to="/collections">{t('collections')}</Link></li>
             {s?.['features.photo_search'] === true && <li><Link className="link-underline" to="/photo-search">Search by photo</Link></li>}
+            <li><Link className="link-underline" to="/visit">Visit boutique &amp; try</Link></li>
             {s?.['features.custom_stitching'] === true && <li><Link className="link-underline" to="/custom-stitching">{t('custom')}</Link></li>}
           </ul>
         </nav>

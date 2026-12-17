@@ -50,10 +50,10 @@ function PinCheck({ subtotal }: { subtotal: number }) {
   return (
     <div className="border border-line p-4">
       <form onSubmit={check} className="flex items-end gap-2">
-        <label className="flex flex-1 flex-col gap-1 text-sm font-medium">
+        <label className="flex min-w-0 flex-1 flex-col gap-1 text-sm font-medium">
           <span className="flex items-center gap-2"><Truck className="size-4 text-gold-ink" aria-hidden />Check delivery to your PIN code</span>
           <input value={pin} onChange={(e) => setPin(e.target.value.replace(/\D/g, '').slice(0, 6))} inputMode="numeric" autoComplete="postal-code" placeholder="e.g. 700019"
-            className="h-11 border border-line bg-white/70 px-3 font-normal focus:border-wine-700" aria-describedby="pin-result" />
+            className="h-11 w-full min-w-0 border border-line bg-white/70 px-3 font-normal focus:border-wine-700" aria-describedby="pin-result" />
         </label>
         <Button type="submit" variant="secondary" size="sm" className="h-11" loading={busy}>Check</Button>
       </form>
@@ -194,7 +194,7 @@ export default function ProductPage() {
             <li aria-hidden>/</li><li aria-current="page" className="text-ink">{name}</li>
           </ol>
         </nav>
-        <div className="grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
           <Gallery images={images} name={p.name} />
           <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
             <div>
