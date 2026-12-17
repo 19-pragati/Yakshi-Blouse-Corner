@@ -22,7 +22,7 @@ export function Logo({ className, light = false }: { className?: string; light?:
   return (
     <Link to="/" className={cn('group flex items-center gap-2.5', light ? 'text-ivory' : 'text-wine-800', className)}>
       <Emblem variant={light ? 'badge' : 'transparent'}
-        className={cn('shrink-0 transition-transform duration-500 ease-[var(--ease-silk)] group-hover:scale-[1.04]', light ? 'w-24' : 'w-12 md:w-[3.75rem]')} />
+        className={cn('shrink-0 transition-transform duration-500 ease-[var(--ease-silk)] group-hover:scale-[1.04]', light ? 'w-24' : 'w-14 md:w-[4.75rem]')} />
       <span className="flex flex-col leading-none">
         <span className="font-display text-[1.5rem] font-medium italic tracking-tight md:text-[1.65rem]">Yakshi&rsquo;s</span>{' '}
         <span className={cn('mt-0.5 text-[0.6rem] font-semibold uppercase tracking-[0.32em]', light ? 'text-gold' : 'text-gold-ink')}>Blouse Corner</span>

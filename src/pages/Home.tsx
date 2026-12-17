@@ -92,9 +92,9 @@ function Hero() {
             <Button asChild size="lg" variant="secondary"><Link to="/shop?occasion=bridal">Explore bridal</Link></Button>
           </div>
         </div>
-        <div className="relative mx-auto w-full max-w-[17rem] sm:max-w-sm md:max-w-md">
-          <div className="decor absolute -inset-6 rounded-t-full border border-gold/40" aria-hidden />
-          <HeroArt className="relative w-full drop-shadow-[0_30px_40px_rgba(63,23,28,0.35)]" />
+        <div className="relative mx-auto w-full max-w-[19rem] sm:max-w-md lg:max-w-lg">
+          <div className="decor absolute inset-[8%] rounded-full bg-ivory/80 blur-2xl" aria-hidden />
+          <Emblem variant="large" alt="Yakshi’s Blouse Corner emblem: a woman in an embroidered blouse holding a needle and thread, framed by a leafy vine, marigolds, paisleys and a measuring tape" className="relative w-full" />
         </div>
       </div>
     </section>
@@ -233,8 +233,7 @@ function Story() {
   return (
     <section className="container-page grid items-center gap-12 py-24 md:grid-cols-2" aria-labelledby="story-h">
       <div className="relative mx-auto w-full max-w-sm md:max-w-md">
-        <div className="decor absolute inset-6 rounded-full bg-blush-soft/70 blur-2xl" aria-hidden />
-        <Emblem variant="large" alt="Yakshi’s Blouse Corner emblem: a woman in an embroidered blouse holding a needle and thread, framed by a leafy vine, marigolds, paisleys and a measuring tape" className="relative w-full" />
+        <HeroArt className="relative w-full drop-shadow-[0_30px_40px_rgba(63,23,28,0.3)]" />
       </div>
       <div>
         <p className="eyebrow">Our story</p>

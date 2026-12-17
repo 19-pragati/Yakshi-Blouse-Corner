@@ -66,7 +66,7 @@ export function Header() {
       )}
       <header className={cn('sticky top-0 z-40 border-b transition-[background-color,border-color,box-shadow] duration-500',
         scrolled ? 'border-line bg-ivory/95 shadow-[0_6px_24px_-18px_rgb(63_23_28/.5)] backdrop-blur' : 'border-transparent bg-ivory')}>
-        <div className="container-page flex h-[4.5rem] items-center gap-2 md:h-20">
+        <div className="container-page flex h-[4.75rem] items-center gap-2 md:h-24">
           <button type="button" className="-ml-2 flex size-11 items-center justify-center rounded-full hover:bg-sand lg:hidden" onClick={() => setMenuOpen(true)} aria-label={t('menu')} aria-expanded={menuOpen}>
             <Menu className="size-6" aria-hidden />
           </button>
