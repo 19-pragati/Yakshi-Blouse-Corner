@@ -11,12 +11,17 @@ export const supabase = createClient(url ?? 'http://localhost:54321', key ?? 'mi
   auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
 })
 
+// Preview builds (no database access) draw clearly-marked test garments instead of loading storage images.
+let previewImage: (p: string) => string = (p) => p
+export function setPreviewImage(fn: (p: string) => string) { previewImage = fn }
+
 const CATALOGUE_BASE = `${url}/storage/v1/object/public/catalogue/`
 
 /** Public URL for a catalogue image path, optionally resized by the browser via width hint. */
 export function catalogueUrl(path?: string | null): string | undefined {
   if (!path) return undefined
-  if (/^https?:\/\//.test(path) || path.startsWith('/')) return path // absolute URL or a file shipped with the site
+  if (/^(https?:|data:|blob:)/.test(path) || path.startsWith('/') || path.startsWith('./')) return path // absolute URL or a file shipped with the site
+  if (import.meta.env.VITE_PREVIEW === '1') return previewImage(path)
   return CATALOGUE_BASE + path.split('/').map(encodeURIComponent).join('/')
 }
 

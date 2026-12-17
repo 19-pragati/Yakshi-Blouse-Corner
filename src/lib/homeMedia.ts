@@ -1,5 +1,6 @@
 import { useSettings } from './queries'
 import { catalogueUrl } from './supabase'
+import { asset } from './asset'
 
 /**
  * Homepage picture slots. Each slot can be replaced by the owner in
@@ -29,7 +30,7 @@ export const MEDIA_SLOTS = {
 
 export type MediaSlot = keyof typeof MEDIA_SLOTS
 
-export const isTemporary = (src?: string | null) => Boolean(src?.startsWith('/temp-photos/'))
+export const isTemporary = (src?: string | null) => Boolean(src?.includes('temp-photos/'))
 
 export function useHomeMedia() {
   const { data } = useSettings()
@@ -37,6 +38,6 @@ export function useHomeMedia() {
   return (slot: MediaSlot): MediaItem => {
     const c = custom[slot]
     if (c?.src) return { src: catalogueUrl(c.src)!, alt: c.alt || MEDIA_SLOTS[slot].alt }
-    return { src: MEDIA_SLOTS[slot].src, alt: MEDIA_SLOTS[slot].alt }
+    return { src: asset(MEDIA_SLOTS[slot].src), alt: MEDIA_SLOTS[slot].alt }
   }
 }

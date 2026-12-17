@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { cn } from '@/lib/format'
+import { asset } from '@/lib/asset'
 
 /** The boutique's emblem (silhouette in an embroidered blouse, framed by vines and ribbon). */
 export function Emblem({ className, variant = 'transparent', alt = '' }: { className?: string; variant?: 'transparent' | 'badge' | 'large'; alt?: string }) {
-  const src = variant === 'badge' ? '/brand/logo-badge-480.webp' : variant === 'large' ? '/brand/logo-480.webp' : '/brand/logo-160.webp'
+  const src = asset(variant === 'badge' ? '/brand/logo-badge-480.webp' : variant === 'large' ? '/brand/logo-480.webp' : '/brand/logo-160.webp')
   return (
-    <img src={src} srcSet={variant === 'large' ? '/brand/logo-480.webp 480w, /brand/logo-960.webp 960w' : undefined}
+    <img src={src} srcSet={variant === 'large' ? `${asset('/brand/logo-480.webp')} 480w, ${asset('/brand/logo-960.webp')} 960w` : undefined}
       sizes={variant === 'large' ? '(min-width: 768px) 420px, 80vw' : undefined}
       alt={alt} width={variant === 'transparent' ? 160 : 480} height={variant === 'transparent' ? 161 : 480}
       decoding="async" loading={variant === 'transparent' ? 'eager' : 'lazy'} draggable={false}

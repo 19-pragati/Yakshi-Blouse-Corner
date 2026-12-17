@@ -32,7 +32,7 @@ export function RevealImage({ src, alt, className, imgClassName, sizes, priority
   src: string; alt: string; className?: string; imgClassName?: string; sizes?: string; priority?: boolean; children?: ReactNode
 }) {
   const reduced = useReducedMotion()
-  const small = src.startsWith('/temp-photos/') && !src.includes('-sm.') ? src.replace('.webp', '-sm.webp') : null
+  const small = src.includes('temp-photos/') && !src.includes('-sm.') ? src.replace('.webp', '-sm.webp') : null
   return (
     <div className={cn('relative overflow-hidden bg-sand', className)}>
       <motion.img src={src} srcSet={small ? `${small} 450w, ${src} 675w` : undefined} sizes={sizes} alt={alt}

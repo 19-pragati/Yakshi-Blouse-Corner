@@ -3,6 +3,7 @@ import { useQueryClient } from '@tanstack/react-query'
 import { RotateCcw, Upload } from 'lucide-react'
 import { toast } from 'sonner'
 import { supabase, catalogueUrl, friendlyError } from '@/lib/supabase'
+import { asset } from '@/lib/asset'
 import { MEDIA_SLOTS, isTemporary, type MediaItem, type MediaSlot } from '@/lib/homeMedia'
 import { useSettings } from '@/lib/queries'
 import { Badge } from '@/components/ui/misc'
@@ -48,7 +49,7 @@ export function HomepagePictures() {
       <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {(Object.keys(MEDIA_SLOTS) as MediaSlot[]).map((slot) => {
           const c = current[slot]
-          const src = c?.src ? catalogueUrl(c.src)! : MEDIA_SLOTS[slot].src
+          const src = c?.src ? catalogueUrl(c.src)! : asset(MEDIA_SLOTS[slot].src)
           return (
             <li key={slot} className="border border-line bg-white p-3">
               <div className="relative aspect-[4/5] overflow-hidden bg-sand"><img src={src} alt="" className="h-full w-full object-cover" loading="lazy" />

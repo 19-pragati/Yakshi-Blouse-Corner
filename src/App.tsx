@@ -1,5 +1,5 @@
 import { lazy } from 'react'
-import { createBrowserRouter, Navigate, RouterProvider, useParams } from 'react-router-dom'
+import { createBrowserRouter, createHashRouter, Navigate, RouterProvider, useParams } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Toaster } from 'sonner'
 import { PreferencesProvider } from '@/lib/preferences'
@@ -36,7 +36,9 @@ function CollectionRedirect() {
   return <Navigate to={`/shop?collection=${slug}`} replace />
 }
 
-const router = createBrowserRouter([
+// The hosted preview lives inside a page that can't change its path, so it navigates with the URL hash.
+const createRouter = import.meta.env.VITE_PREVIEW === '1' ? createHashRouter : createBrowserRouter
+const router = createRouter([
   {
     element: <Layout />,
     errorElement: <RouteError />,
